@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Calendario{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+<style>
+    .calendar-container {
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .holiday {
+        color: red !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="calendar-container">
+    <h2>Calendario de República Dominicana</h2>
+    <input id="calendar" placeholder="Selecciona una fecha" class="form-control" />
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+    // Diccionario con fechas y sus nombres para los días festivos
+    const holidays = {
+        "2025-01-01": "Año Nuevo",
+        "2025-01-06": "Día de Reyes",
+        "2025-02-27": "Día de la Independencia",
+        "2025-04-14": "Semana Santa (Ejemplo)",
+        "2025-05-01": "Día del Trabajo",
+        "2025-07-16": "Día de la Restauración",
+        "2025-08-16": "Día de la Virgen de las Mercedes",
+        "2025-11-06": "Día de la Constitución",
+        "2025-12-25": "Navidad"
+        // Puedes agregar más días festivos aquí
+    };
+
+    flatpickr("#calendar", {
+        inline: true,
+        locale: "es",
+        disableMobile: true,
+        enableTime: false,
+        dateFormat: "Y-m-d",
+        onDayCreate: function(dObj, dStr, fp, dayElem) {
+            const date = dayElem.dateObj;
+            const dateStr = date.toISOString().split("T")[0];
+            if (holidays.hasOwnProperty(dateStr)) {
+                dayElem.classList.add("holiday");
+                dayElem.setAttribute("title", holidays[dateStr]);  // Tooltip con nombre de festivo
+                dayElem.style.cursor = "pointer";  // Opcional para indicar interactividad
+            }
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Calculadora de Notas{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-info text-white">
+            <h2><i class="fas fa-calculator me-2"></i>Calculadora de Notas</h2>
+        </div>
+        <div class="card-body">
+            <form method="post" class="row g-3">
+                {% csrf_token %}
+                <div class="col-md-6">
+                    <label class="form-label">Ingresa tu calificación (0-100)</label>
+                    <input type="number" name="score" class="form-control" min="0" max="100" step="0.1" required>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <button type="submit" class="btn btn-info">
+                        <i class="fas fa-check me-2"></i>Evaluar
+                    </button>
+                </div>
+            </form>
+
+            {% if result %}
+                {% if result.error %}
+                    <div class="alert alert-danger mt-4">{{ result.error }}</div>
+                {% else %}
+                    <div class="alert alert-{{ result.color }} mt-4">
+                        <h4 class="alert-heading">Resultado:</h4>
+                        <p>Con una nota de <strong>{{ result.score }}</strong>, tu desempeño es:</p>
+                        <h3 class="text-center">{{ result.category }}</h3>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            <hr>
+            <h5 class="mt-4">Rangos de calificación:</h5>
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Rango</th>
+                            <th>Categoría</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for min_score, max_score, category, color in ranges %}
+                            <tr class="table-{{ color }}">
+                                <td>{{ min_score }} - {{ max_score }}</td>
+                                <td>{{ category }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}Seleccionar Herramienta{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-4 text-primary">
+            <i class="fas fa-toolbox"></i> Selecciona una Herramienta
+        </h1>
+        <p class="lead">Elige una de las funcionalidades disponibles en SISAPRO.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        {% for tool in tools %}
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm h-100 border-0 text-center">
+                <div class="card-body">
+                    <i class="fas {{ tool.icon }} fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title">{{ tool.name }}</h5>
+                    <a href="{% url tool.url %}" class="btn btn-outline-primary mt-3">
+                        <i class="fas fa-arrow-right me-1"></i> Ir a herramienta
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'home' %}" class="btn btn-secondary">
+            <i class="fas fa-home me-1"></i> Volver al inicio
+        </a>
+    </div>
+</div>
+{% endblock %}

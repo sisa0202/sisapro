@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Convertidor de Moneda</h2>
+
+    <form method="post" class="form-inline">
+        {% csrf_token %}
+        <div class="form-group mb-2">
+            <label for="amount" class="sr-only">Cantidad</label>
+            <input type="number" step="any" name="amount" id="amount" class="form-control" placeholder="Cantidad" required>
+        </div>
+
+        <div class="form-group mx-sm-3 mb-2">
+            <label for="from_curr" class="sr-only">De</label>
+            <select name="from_curr" id="from_curr" class="form-control" required>
+                <option value="USD">Dólar Estadounidense (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="MXN">Peso Mexicano (MXN)</option>
+                <option value="COP">Peso Colombiano (COP)</option>
+                <option value="DOP">Peso Dominicano (DOP)</option>  <!-- Agregado -->
+            </select>
+        </div>
+
+        <div class="form-group mx-sm-3 mb-2">
+            <label for="to_curr" class="sr-only">A</label>
+            <select name="to_curr" id="to_curr" class="form-control" required>
+                <option value="USD">Dólar Estadounidense (USD)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="MXN">Peso Mexicano (MXN)</option>
+                <option value="COP">Peso Colombiano (COP)</option>
+                <option value="DOP">Peso Dominicano (DOP)</option>  <!-- Agregado -->
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary mb-2">Convertir</button>
+    </form>
+
+    {% if error %}
+        <div class="alert alert-danger" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    {% if result %}
+        <div class="alert alert-success" role="alert">
+            <p><strong>{{ result.amount }} {{ result.from_curr }}</strong> equivale a <strong>{{ result.converted }} {{ result.to_curr }}</strong></p>
+            <p>Tipo de cambio: 1 {{ result.from_curr }} = {{ result.rate }} {{ result.to_curr }}</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

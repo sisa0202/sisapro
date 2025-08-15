@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Agregar Vehículo{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h4><i class="fas fa-plus"></i> Agregar Nuevo Vehículo</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <!-- Marca -->
+                        <div class="mb-3">
+                            <label for="marca">Marca *</label>
+                            <select class="form-control" id="marca" name="marca" required>
+                                {% for marca in marcas_modelos.keys %}
+                                    <option value="{{ marca }}">{{ marca }}</option>
+                                {% endfor %}
+                                <option value="Otro">Otro</option>
+                            </select>
+                            <input type="text" class="form-control mt-2 d-none" id="marca_otro" name="marca_otro" placeholder="Ingrese nueva marca">
+                        </div>
+
+                        <!-- Modelo -->
+                        <div class="mb-3">
+                            <label for="modelo">Modelo *</label>
+                            <select class="form-control" id="modelo" name="modelo" required></select>
+                            <input type="text" class="form-control mt-2 d-none" id="modelo_otro" name="modelo_otro" placeholder="Ingrese nuevo modelo">
+                        </div>
+
+                        <!-- Año / Tipo / Color -->
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="anio">Año *</label>
+                                <input type="number" class="form-control" id="anio" name="anio" min="1990" max="2035" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="tipo">Tipo *</label>
+                                <select class="form-control" id="tipo" name="tipo" required></select>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="color">Color *</label>
+                                <select class="form-control" id="color" name="color" required>
+                                    {% for c in colores %}
+                                        <option value="{{ c }}">{{ c }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Precio / Kilometraje -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="precio">Precio *</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input type="number" class="form-control" id="precio" name="precio" min="0" step="0.01" required>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="kilometraje">Kilometraje *</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="kilometraje" name="kilometraje" min="0" required>
+                                    <span class="input-group-text">km</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Guardar
+                            </button>
+                            <a href="{% url 'tools:vehicles' %}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const marcasModelos = {{ marcas_modelos|safe }};
+    const marcaSelect = document.getElementById('marca');
+    const modeloSelect = document.getElementById('modelo');
+    const tipoSelect = document.getElementById('tipo');
+    const marcaOtroInput = document.getElementById('marca_otro');
+    const modeloOtroInput = document.getElementById('modelo_otro');
+
+    function cargarModelosYTipos(marca) {
+        modeloSelect.innerHTML = '';
+        tipoSelect.innerHTML = '';
+
+        if (marca === 'Otro') {
+            marcaOtroInput.classList.remove('d-none');
+            modeloSelect.innerHTML = '<option value="Otro">Otro</option>';
+            modeloOtroInput.classList.remove('d-none');
+            marcasModelos["Otro"].tipos.forEach(tipo => {
+                tipoSelect.innerHTML += `<option value="${tipo}">${tipo.charAt(0).toUpperCase() + tipo.slice(1)}</option>`;
+            });
+        } else {
+            marcaOtroInput.classList.add('d-none');
+            modeloOtroInput.classList.add('d-none');
+            marcasModelos[marca].modelos.forEach(modelo => {
+                modeloSelect.innerHTML += `<option value="${modelo}">${modelo}</option>`;
+            });
+            modeloSelect.innerHTML += '<option value="Otro">Otro</option>';
+            marcasModelos[marca].tipos.forEach(tipo => {
+                tipoSelect.innerHTML += `<option value="${tipo}">${tipo.charAt(0).toUpperCase() + tipo.slice(1)}</option>`;
+            });
+        }
+    }
+
+    marcaSelect.addEventListener('change', () => {
+        cargarModelosYTipos(marcaSelect.value);
+    });
+
+    modeloSelect.addEventListener('change', () => {
+        modeloOtroInput.classList.toggle('d-none', modeloSelect.value !== 'Otro');
+    });
+
+    // Inicializar con primera marca
+    cargarModelosYTipos(marcaSelect.value);
+</script>
+{% endblock %}

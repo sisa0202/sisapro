@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Registro{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const password1 = document.getElementById('password1');
+    const password2 = document.getElementById('password2');
+    
+    function validatePassword() {
+        if (password1.value !== password2.value) {
+            password2.setCustomValidity("Las contraseñas no coinciden");
+        } else {
+            password2.setCustomValidity('');
+        }
+    }
+    
+    password1.addEventListener('change', validatePassword);
+    password2.addEventListener('keyup', validatePassword);
+});
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="auth-card card border-0">
+    <div class="card-body p-5">
+        <h2 class="card-title text-center mb-4">
+            <i class="fas fa-user-plus text-primary me-2"></i>Crear Cuenta
+        </h2>
+        
+        <form method="post" novalidate>
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">Nombre de usuario</label>
+                <input type="text" name="username" class="form-control form-control-lg" 
+                       id="username" required>
+                <div class="form-text">Máximo 150 caracteres. Letras, dígitos y @/./+/-/_</div>
+            </div>
+            <div class="mb-3">
+                <label for="password1" class="form-label">Contraseña</label>
+                <input type="password" name="password1" class="form-control form-control-lg" 
+                       id="password1" required>
+                <div class="form-text">Mínimo 8 caracteres. No puede ser similar al usuario.</div>
+            </div>
+            <div class="mb-4">
+                <label for="password2" class="form-label">Confirmar Contraseña</label>
+                <input type="password" name="password2" class="form-control form-control-lg" 
+                       id="password2" required>
+            </div>
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-user-check me-2"></i> Registrar
+                </button>
+            </div>
+        </form>
+
+        <hr class="my-4">
+        
+        <div class="text-center">
+            <p class="mb-0">¿Ya tienes cuenta? 
+                <a href="{% url 'user_auth:login' %}" class="fw-bold text-decoration-none">
+                    Inicia sesión
+                </a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

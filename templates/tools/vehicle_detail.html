@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load humanize %}  {# <- Esta línea es la clave #}
+{% block title %}Detalle del Vehículo{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4><i class="fas fa-car"></i> {{ vehiculo.marca }} {{ vehiculo.modelo }}</h4>
+        </div>
+        <div class="card-body">
+            <p><strong>Año:</strong> {{ vehiculo.anio }}</p>
+            <p><strong>Tipo:</strong> {{ vehiculo.get_tipo_display }}</p>
+            <p><strong>Color:</strong> {{ vehiculo.color }}</p>
+            <p><strong>Precio:</strong> ${{ vehiculo.precio|intcomma }}</p>
+            <p><strong>Kilometraje:</strong> {{ vehiculo.kilometraje|intcomma }} km</p>
+            <p><strong>Estado:</strong>
+                {% if vehiculo.disponible %}
+                    <span class="badge bg-success">Disponible</span>
+                {% else %}
+                    <span class="badge bg-danger">Vendido</span>
+                {% endif %}
+            </p>
+
+            {% if venta %}
+            <hr>
+            <h5><i class="fas fa-user"></i> Información del Comprador</h5>
+            <p><strong>Nombre:</strong> {{ venta.nombre_cliente }}</p>
+            <p><strong>Email:</strong> {{ venta.email_cliente }}</p>
+            <p><strong>Teléfono:</strong> {{ venta.telefono_cliente }}</p>
+            <p><strong>Precio de venta:</strong> ${{ venta.precio_venta|intcomma }}</p>
+            <p><strong>Notas:</strong> {{ venta.notas|default:"-" }}</p>
+            {% endif %}
+
+            <a href="{% url 'tools:vehicles' %}" class="btn btn-secondary mt-3">
+                <i class="fas fa-arrow-left"></i> Volver al Inventario
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
